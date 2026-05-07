@@ -26,7 +26,10 @@
                         </select>
                     </div>
                 </div>
-                <button type="submit" class="w-full bg-[#ff6b00] text-white font-bold py-3 rounded-lg">Publicar en UNAB Plus</button>
+<button type="submit" 
+   class="w-full bg-[#ff6b00] text-white font-bold py-3 rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg">
+    Publicar en UNAB Plus
+</button>
             </form>
         </div>
     </div>

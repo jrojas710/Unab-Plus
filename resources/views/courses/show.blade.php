@@ -148,7 +148,7 @@
 
                             </div>
 
-                            <!-- Reseñas -->
+                            <!-- Formulario de Reseña -->
                             <div class="mt-12 p-8 bg-gray-50 rounded-3xl border border-gray-100">
 
                                 <h3 class="text-2xl font-bold mb-4 text-gray-900">
@@ -159,6 +159,7 @@
                                     @csrf
 
                                     <div class="mb-4">
+
                                         <label class="block font-bold mb-2 text-gray-700">
                                             Puntuación (1-5)
                                         </label>
@@ -174,9 +175,11 @@
                                             <option value="1">1 - Pésimo</option>
 
                                         </select>
+
                                     </div>
 
                                     <div class="mb-6">
+
                                         <label class="block font-bold mb-2 text-gray-700">
                                             Tu comentario
                                         </label>
@@ -186,12 +189,15 @@
                                             rows="4"
                                             placeholder="Cuéntanos tu experiencia..."
                                             class="w-full rounded-xl border-gray-300 focus:border-[#ff6b00] focus:ring-[#ff6b00]"></textarea>
+
                                     </div>
 
                                     <button
                                         type="submit"
                                         class="bg-[#ff6b00] text-white px-6 py-3 rounded-2xl font-bold hover:bg-orange-600 transition">
+
                                         Enviar Reseña
+
                                     </button>
 
                                 </form>
@@ -199,6 +205,66 @@
                             </div>
 
                         @endif
+
+                        <!-- Sección de Reseñas -->
+                        <div class="mt-16 border-t pt-10">
+
+                            <h3 class="text-2xl font-bold mb-8 text-gray-800">
+                                Opiniones de la Comunidad
+                            </h3>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                                @forelse($course->reviews as $review)
+
+                                    <div class="animate__animated animate__fadeInLeft bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+
+                                        <div class="flex items-center mb-4">
+
+                                            <!-- Avatar inicial -->
+                                            <div class="w-10 h-10 bg-orange-100 text-[#ff6b00] rounded-full flex items-center justify-center font-bold mr-3">
+                                                {{ substr($review->user->name, 0, 1) }}
+                                            </div>
+
+                                            <div>
+
+                                                <h4 class="font-bold text-gray-900">
+                                                    {{ $review->user->name }}
+                                                </h4>
+
+                                                <div class="flex text-orange-400 text-xs">
+
+                                                    @for($i = 0; $i < $review->rating; $i++)
+                                                        ★
+                                                    @endfor
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                        <p class="text-gray-600 italic">
+                                            "{{ $review->comment }}"
+                                        </p>
+
+                                        <p class="text-[10px] text-gray-400 mt-4 uppercase font-bold">
+                                            {{ $review->created_at->diffForHumans() }}
+                                        </p>
+
+                                    </div>
+
+                                @empty
+
+                                    <p class="text-gray-500 italic">
+                                        Este curso aún no tiene reseñas. ¡Sé el primero en calificarlo!
+                                    </p>
+
+                                @endforelse
+
+                            </div>
+
+                        </div>
 
                     </div>
 
@@ -282,11 +348,11 @@
                         <form action="{{ route('courses.purchase', $course->id) }}" method="POST">
                             @csrf
 
-                            <button
-                                type="submit"
-                                class="w-full bg-[#ff6b00] text-white font-black py-4 rounded-2xl hover:bg-orange-600 transition-all transform hover:-translate-y-1 shadow-xl shadow-orange-200">
-                                Inscribirme con Saldo UNAB
-                            </button>
+<button type="submit" 
+   class="w-full bg-[#ff6b00] text-white font-black py-4 rounded-2xl transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-orange-300 transform">
+    Inscribirme con Saldo UNAB
+</button>
+
                         </form>
 
                     @endif

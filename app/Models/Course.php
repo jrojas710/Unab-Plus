@@ -3,6 +3,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 class Course extends Model {
+
+public function reviews() {
+    return $this->hasMany(Review::class);
+}
     protected $fillable = ['title', 'description', 'price', 'professor_id', 'category_id', 'image'];
 
     public function lessons() {

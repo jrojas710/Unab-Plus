@@ -11,7 +11,6 @@ use Illuminate\Support\Facades\Auth;
 class CourseController extends Controller {
 
 public function storeReview(Request $request, $id) {
-    // Validación de Formulario (Requisito)
     $request->validate([
         'rating' => 'required|integer|min:1|max:5',
         'comment' => 'required|string|min:10',
@@ -90,10 +89,10 @@ public function recharge() {
         return view('courses.index', compact('courses', 'categories'));
     }
 
-    public function show($id) {
-        $course = Course::with('lessons')->findOrFail($id);
-        return view('courses.show', compact('course'));
-    }
+public function show($id) {
+    $course = Course::with(['lessons', 'reviews.user'])->findOrFail($id);
+    return view('courses.show', compact('course'));
+}
 
     public function purchase(Request $request, $id) {
     $course = \App\Models\Course::findOrFail($id);

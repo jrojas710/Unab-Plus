@@ -30,22 +30,27 @@
 
             <!-- Cursos -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
                 @foreach($courses as $course)
 
-                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 group">
+                    <div class="animate__animated animate__fadeInUp bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 group">
 
                         <!-- Imagen -->
                         <div class="relative overflow-hidden">
+
                             <img
                                 src="{{ $course->image ?? 'https://via.placeholder.com/600x400' }}"
                                 class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500">
 
                             <!-- Categoría -->
                             <div class="absolute top-4 left-4">
+
                                 <span class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-[#ff6b00] shadow-sm">
                                     {{ $course->category->name ?? 'General' }}
                                 </span>
+
                             </div>
+
                         </div>
 
                         <!-- Contenido -->
@@ -67,6 +72,7 @@
                             <div class="flex items-center justify-between border-t pt-4">
 
                                 <div>
+
                                     <p class="text-xs text-gray-400 uppercase font-bold">
                                         Inversión
                                     </p>
@@ -74,18 +80,22 @@
                                     <p class="text-2xl font-black text-[#ff6b00]">
                                         ${{ number_format($course->price, 0) }}
                                     </p>
+
                                 </div>
 
-                                <a href="{{ route('courses.show', $course->id) }}"
-                                   class="bg-[#ff6b00] text-white px-6 py-2 rounded-xl font-bold hover:bg-orange-600 transition shadow-lg shadow-orange-200">
-                                    Ver Curso
-                                </a>
+<a href="{{ route('courses.show', $course->id) }}" 
+   class="bg-[#ff6b00] text-white px-6 py-2 rounded-xl font-bold transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-orange-200">
+    Ver Curso
+</a>
 
                             </div>
+
                         </div>
+
                     </div>
 
                 @endforeach
+
             </div>
 
         </div>

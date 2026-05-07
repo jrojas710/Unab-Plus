@@ -43,7 +43,7 @@ class DatabaseSeeder extends Seeder
         $cat = \App\Models\Category::create(['name' => $facultyName]);
         
         foreach ($topics as $topic) {
-            $price = rand(50, 250) * 1000; // Precios entre 50k y 250k
+            $price = rand(50, 250) * 1000;
             
             $curso = \App\Models\Course::create([
                 'title' => $topic . " Certificado",

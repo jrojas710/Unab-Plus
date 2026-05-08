@@ -13,7 +13,7 @@ return new class extends Migration
     {
     Schema::create('enrollments', function (Blueprint $table) {
         $table->id();
-        $table->foreignId('user_id')->constrained('users');
+        $table->foreignId('user_id')->constrained()->onDelete('cascade');
         $table->foreignId('course_id')->constrained('courses');
         $table->integer('progress')->default(0); // 0 a 100
         $table->timestamps();

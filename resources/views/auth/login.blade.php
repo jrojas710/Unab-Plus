@@ -1,52 +1,40 @@
 <x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+    <div class="mb-10">
+        <h1 class="text-3xl font-extrabold text-gray-900">Iniciar Sesión</h1>
+        <p class="text-gray-400 mt-2">Gestiona tu conocimiento y saldo virtual.</p>
+    </div>
 
-    <form method="POST" action="{{ route('login') }}">
+    <form method="POST" action="{{ route('login') }}" class="space-y-6">
         @csrf
-
-        <!-- Email Address -->
         <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
+            <label class="block text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-2 ml-1">Correo Institucional</label>
+            <input id="email" type="email" name="email" :value="old('email')" required autofocus 
+                class="w-full bg-gray-50 border-gray-100 rounded-2xl py-4 px-6 text-gray-700 focus:border-[#ff6b00] focus:ring-0 transition-all placeholder:text-gray-300"
+                placeholder="nombre@unab.edu.co">
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        <div>
+            <div class="flex justify-between items-center mb-2 ml-1">
+                <label class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Contraseña</label>
+                <a href="{{ route('password.request') }}" class="text-[10px] text-[#ff6b00] font-bold hover:underline">¿La olvidaste?</a>
+            </div>
+            <input id="password" type="password" name="password" required 
+                class="w-full bg-gray-50 border-gray-100 rounded-2xl py-4 px-6 text-gray-700 focus:border-[#ff6b00] focus:ring-0 transition-all placeholder:text-gray-300"
+                placeholder="••••••••">
         </div>
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
+        <div class="flex items-center ml-1">
+            <input id="remember_me" type="checkbox" name="remember" class="rounded border-gray-200 text-[#ff6b00] focus:ring-0">
+            <span class="ml-2 text-sm text-gray-400">Recordarme en este equipo</span>
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-    <!-- Agregamos este link de Registro -->
-    <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 mr-4" href="{{ route('register') }}">
-        {{ __('¿No tienes cuenta? Regístrate') }}
-    </a>
+        <button type="submit" class="w-full bg-[#ff6b00] hover:bg-orange-600 text-white font-black py-4 rounded-2xl shadow-xl shadow-orange-200 transition-all transform hover:-translate-y-1 active:scale-95 uppercase text-xs tracking-widest">
+            Entrar a la plataforma
+        </button>
 
-    @if (Route::has('password.request'))
-        <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-            {{ __('Forgot your password?') }}
-        </a>
-    @endif
-
-    <x-primary-button class="ms-3 bg-[#ff6b00]">
-        {{ __('Log in') }}
-    </x-primary-button>
-</div>
+        <p class="text-center text-sm text-gray-400 mt-8">
+            ¿Nuevo aquí? <a href="{{ route('register') }}" class="text-[#ff6b00] font-bold hover:underline">Crea una cuenta</a>
+        </p>
     </form>
 </x-guest-layout>

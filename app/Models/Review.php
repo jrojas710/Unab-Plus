@@ -6,9 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Review extends Model
 {
-
-public function user() {
-    return $this->belongsTo(User::class);
-}
+    // Permitir guardar estos campos (Persistencia)
     protected $fillable = ['user_id', 'course_id', 'rating', 'comment'];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

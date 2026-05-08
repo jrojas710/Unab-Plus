@@ -1,362 +1,233 @@
 <x-app-layout>
-    <div class="py-12 bg-white">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+    <x-slot name="header">Visualización de Curso</x-slot>
+
+    <div class="py-12 bg-[#fcfcfc]">
+        <div class="max-w-7xl mx-auto px-6">
 
             @php
                 $isInscribed = \App\Models\Enrollment::where('user_id', Auth::id())
                     ->where('course_id', $course->id)
                     ->exists();
+                
+                // Lógica de Precios (OOP)
+                $calc = new \App\Services\PurchaseService($course->price, Auth::user()->type);
+                $precioFinal = $calc->getFinalPrice();
+                $ahorro = $course->price - $precioFinal;
             @endphp
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
 
-                <!-- Columna Izquierda -->
-                <div class="md:col-span-2">
+                <!-- COLUMNA IZQUIERDA (CONTENIDO) -->
+                <div class="lg:col-span-2 space-y-10">
 
-                    <!-- Título -->
-                    <h1 class="text-4xl font-black text-gray-900 mb-4">
-                        {{ $course->title }}
-                    </h1>
-
-                    <!-- Video -->
-                    <div class="aspect-video bg-black rounded-3xl overflow-hidden shadow-xl mb-8">
-                        <iframe
-                            class="w-full h-full"
-                            src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-                            frameborder="0"
-                            allowfullscreen>
-                        </iframe>
+                    <!-- 1. Cabecera del Curso -->
+                    <div class="animate__animated animate__fadeIn">
+                        <nav class="flex mb-4 text-[10px] font-black uppercase tracking-widest text-gray-400">
+                            <a href="{{ route('courses.index') }}" class="hover:text-[#ff6b00]">Marketplace</a>
+                            <span class="mx-2">/</span>
+                            <span class="text-[#ff6b00]">{{ $course->category->name ?? 'General' }}</span>
+                        </nav>
+                        <h1 class="text-5xl font-black text-gray-900 leading-tight mb-6">
+                            {{ $course->title }}
+                        </h1>
+                        <div class="flex items-center gap-4">
+                            <div class="flex items-center bg-white px-4 py-2 rounded-2xl shadow-sm border border-gray-100">
+                                <div class="w-6 h-6 bg-orange-500 rounded-lg mr-3 flex items-center justify-center text-white text-[10px] font-bold">
+                                    {{ substr($course->professor->name ?? 'P', 0, 1) }}
+                                </div>
+                                <span class="text-sm font-bold text-gray-700">Prof. {{ $course->professor->name ?? 'Experto UNAB' }}</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- Card principal -->
-                    <div class="bg-white border border-gray-100 rounded-3xl p-8 shadow-sm">
-
-                        <!-- Etiquetas -->
-                        <div class="flex flex-wrap items-center gap-3 mb-6">
-
-                            <span class="bg-orange-100 text-[#ff6b00] px-4 py-1 rounded-full text-sm font-bold">
-                                {{ $course->category->name ?? 'General' }}
-                            </span>
-
-                            <span class="bg-gray-100 text-gray-600 px-4 py-1 rounded-full text-sm font-semibold">
-                                Profesor: {{ $course->professor->name ?? 'Profesor UNAB' }}
-                            </span>
-
+                    <!-- 2. Video Player Estilo Cinema -->
+                    <div class="animate__animated animate__zoomIn bg-gray-900 rounded-[3rem] overflow-hidden shadow-2xl border-[12px] border-white relative">
+                        <div class="aspect-video">
+                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
                         </div>
+                        @if(!$isInscribed)
+                            <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm flex items-center justify-center text-white p-10 text-center">
+                                <div>
+                                    <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                                    <h4 class="text-2xl font-black mb-2">Contenido Protegido</h4>
+                                    <p class="text-sm text-gray-300">Inscríbete para desbloquear todas las lecciones y recursos.</p>
+                                </div>
+                            </div>
+                        @endif
+                    </div>
 
-                        <!-- Descripción -->
-                        <h3 class="text-2xl font-bold mb-4 text-gray-900">
-                            Descripción del curso
+                    <!-- 3. Card de Información General -->
+                    <div class="bg-white border border-gray-50 rounded-[3rem] p-10 shadow-sm animate__animated animate__fadeInUp">
+                        <h3 class="text-2xl font-black mb-6 text-gray-900 flex items-center">
+                            <span class="w-2 h-8 bg-[#ff6b00] rounded-full mr-4"></span>
+                            Descripción del Curso
                         </h3>
-
-                        <p class="text-gray-700 leading-relaxed">
-                            {{ $course->description }}
+                        <p class="text-gray-800 leading-relaxed text-lg font-medium italic">
+                            "{{ $course->description }}"
                         </p>
 
-                        <!-- Temario -->
-                        <div class="mt-10">
-
-                            <h3 class="text-2xl font-bold mb-6 flex items-center">
-
-                                <span class="bg-orange-100 text-[#ff6b00] p-2 rounded-lg mr-3">
-                                    <svg class="w-6 h-6"
-                                         fill="none"
-                                         stroke="currentColor"
-                                         viewBox="0 0 24 24">
-                                        <path
-                                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
-                                        </path>
-                                    </svg>
-                                </span>
-
-                                Contenido del Curso (Temario)
-
-                            </h3>
-
-                            <div class="space-y-3">
-
+                        <!-- 4. Temario / Currículo -->
+                        <div class="mt-16">
+                            <h3 class="text-2xl font-black mb-8 text-gray-900">Estructura de la Certificación</h3>
+                            <div class="space-y-4">
                                 @foreach($course->lessons as $lesson)
-
-                                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl border border-gray-100 hover:shadow-sm transition">
-
+                                    <div class="flex items-center justify-between p-6 bg-gray-50 rounded-3xl border border-transparent hover:border-orange-200 hover:bg-white hover:shadow-xl transition-all duration-300 group">
                                         <div class="flex items-center">
-
-                                            <span class="text-gray-400 mr-4 font-mono">
-                                                {{ $loop->iteration }}.
-                                            </span>
-
-                                            <span class="font-medium text-gray-700">
-                                                {{ $lesson->title }}
-                                            </span>
-
+                                            <span class="text-gray-300 mr-6 font-black text-2xl italic group-hover:text-[#ff6b00]">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                                            <div>
+                                                <h4 class="font-bold text-gray-800 text-lg">{{ $lesson->title }}</h4>
+                                                <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">{{ $lesson->type }}</p>
+                                            </div>
                                         </div>
-
                                         @if($lesson->is_preview)
-
-                                            <span class="text-[10px] bg-green-100 text-green-700 px-2 py-1 rounded-full font-bold uppercase">
-                                                Gratis
-                                            </span>
-
+                                            <span class="bg-green-100 text-green-700 px-4 py-1.5 rounded-full text-[10px] font-black uppercase">Gratis</span>
                                         @else
-
-                                            <svg class="w-4 h-4 text-gray-300"
-                                                 fill="currentColor"
-                                                 viewBox="0 0 20 20">
-                                                <path
-                                                    d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z">
-                                                </path>
-                                            </svg>
-
+                                            <svg class="w-5 h-5 text-gray-200 group-hover:text-[#ff6b00]" fill="currentColor" viewBox="0 0 20 20"><path d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"></path></svg>
                                         @endif
-
                                     </div>
-
                                 @endforeach
-
                             </div>
-
                         </div>
 
-                        <!-- Contenido desbloqueado -->
+                        <!-- 5. Área de Estudiantes (Contenido Desbloqueado) -->
                         @if($isInscribed)
-
-                            <div id="contenido" class="mt-12">
-
-                                <h3 class="text-2xl font-bold mb-6 text-gray-900">
-                                    Tus Lecciones Disponibles
-                                </h3>
-
-                                <div class="space-y-4">
-
+                            <div id="contenido" class="mt-20 pt-10 border-t border-gray-100 animate__animated animate__fadeIn">
+                                <h3 class="text-3xl font-black mb-8 text-gray-900">Recursos Exclusivos</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     @foreach($course->lessons as $lesson)
-
-                                        <div class="border border-gray-100 rounded-2xl p-5 hover:shadow-md transition bg-white">
-
-                                            <h4 class="font-bold text-lg text-gray-800 mb-1">
-                                                ▶ {{ $lesson->title }}
-                                            </h4>
-
-                                            <p class="text-gray-600 text-sm">
-                                                Lección desbloqueada para estudiantes inscritos.
-                                            </p>
-
+                                        <div class="p-6 bg-[#0f1115] rounded-[2rem] shadow-xl border border-white/5 group hover:border-[#ff6b00] transition-all">
+                                            <div class="text-[#ff6b00] mb-3">
+                                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                            </div>
+                                            <h4 class="font-bold text-white mb-2">{{ $lesson->title }}</h4>
+                                            <button class="text-[10px] font-black uppercase text-[#ff6b00] tracking-widest">Abrir Recurso →</button>
                                         </div>
-
                                     @endforeach
-
                                 </div>
 
+                                <!-- Formulario de Reseña Mejorado -->
+                                <div class="mt-16 p-10 bg-orange-50 rounded-[3rem] border border-orange-100">
+                                    <h3 class="text-2xl font-black mb-2 text-gray-900">¿Qué te pareció el curso?</h3>
+                                    <p class="text-orange-700 text-sm mb-8 font-medium">Tu opinión ayuda a mejorar la comunidad experta UNAB.</p>
+                                    
+                                    @if ($errors->any())
+                                        <div class="mb-6 p-4 bg-red-100 text-red-700 rounded-2xl text-xs font-bold">
+                                            @foreach ($errors->all() as $error) <li>{{ $error }}</li> @endforeach
+                                        </div>
+                                    @endif
+
+                                    <form action="{{ route('courses.review', $course->id) }}" method="POST" class="space-y-6">
+                                        @csrf
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                            <div>
+                                                <label class="block text-[10px] font-black text-orange-800 uppercase tracking-widest mb-2 ml-2">Puntuación</label>
+                                                <select name="rating" class="w-full rounded-2xl border-none bg-white py-4 px-6 font-bold text-gray-900 focus:ring-2 focus:ring-[#ff6b00]">
+                                                    <option value="5">5 - Excelente</option>
+                                                    <option value="4">4 - Muy bueno</option>
+                                                    <option value="3">3 - Regular</option>
+                                                    <option value="2">2 - Malo</option>
+                                                    <option value="1">1 - Pésimo</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-black text-orange-800 uppercase tracking-widest mb-2 ml-2">Comentario detallado</label>
+                                            <textarea name="comment" rows="4" class="w-full rounded-[2rem] border-none bg-white py-4 px-6 text-gray-900 placeholder-orange-200 focus:ring-2 focus:ring-[#ff6b00]" placeholder="Cuéntanos tu experiencia..."></textarea>
+                                        </div>
+                                        <button type="submit" class="bg-gray-900 text-white px-10 py-4 rounded-2xl font-black uppercase text-[10px] tracking-widest hover:bg-[#ff6b00] transition-all transform hover:-translate-y-1 shadow-xl">
+                                            Enviar Calificación
+                                        </button>
+                                    </form>
+                                </div>
                             </div>
-
-                            <!-- Formulario de Reseña -->
-                            <div class="mt-12 p-8 bg-gray-50 rounded-3xl border border-gray-100">
-
-                                <h3 class="text-2xl font-bold mb-4 text-gray-900">
-                                    Calificar este curso
-                                </h3>
-
-                                <form action="{{ route('courses.review', $course->id) }}" method="POST">
-                                    @csrf
-
-                                    <div class="mb-4">
-
-                                        <label class="block font-bold mb-2 text-gray-700">
-                                            Puntuación (1-5)
-                                        </label>
-
-                                        <select
-                                            name="rating"
-                                            class="w-full rounded-xl border-gray-300 focus:border-[#ff6b00] focus:ring-[#ff6b00]">
-
-                                            <option value="5">5 - Excelente</option>
-                                            <option value="4">4 - Muy bueno</option>
-                                            <option value="3">3 - Regular</option>
-                                            <option value="2">2 - Malo</option>
-                                            <option value="1">1 - Pésimo</option>
-
-                                        </select>
-
-                                    </div>
-
-                                    <div class="mb-6">
-
-                                        <label class="block font-bold mb-2 text-gray-700">
-                                            Tu comentario
-                                        </label>
-
-                                        <textarea
-                                            name="comment"
-                                            rows="4"
-                                            placeholder="Cuéntanos tu experiencia..."
-                                            class="w-full rounded-xl border-gray-300 focus:border-[#ff6b00] focus:ring-[#ff6b00]"></textarea>
-
-                                    </div>
-
-                                    <button
-                                        type="submit"
-                                        class="bg-[#ff6b00] text-white px-6 py-3 rounded-2xl font-bold hover:bg-orange-600 transition">
-
-                                        Enviar Reseña
-
-                                    </button>
-
-                                </form>
-
-                            </div>
-
                         @endif
 
-                        <!-- Sección de Reseñas -->
-                        <div class="mt-16 border-t pt-10">
-
-                            <h3 class="text-2xl font-bold mb-8 text-gray-800">
-                                Opiniones de la Comunidad
-                            </h3>
-
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
+                        <!-- 6. Galería de Reseñas -->
+                        <div class="mt-20 border-t border-gray-50 pt-16">
+                            <h3 class="text-3xl font-black mb-10 text-gray-900">Opiniones de la <span class="text-[#ff6b00]">Comunidad</span></h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                                 @forelse($course->reviews as $review)
-
-                                    <div class="animate__animated animate__fadeInLeft bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
-
-                                        <div class="flex items-center mb-4">
-
-                                            <!-- Avatar inicial -->
-                                            <div class="w-10 h-10 bg-orange-100 text-[#ff6b00] rounded-full flex items-center justify-center font-bold mr-3">
+                                    <div class="animate__animated animate__fadeInUp bg-gray-50 p-8 rounded-[2.5rem] border border-gray-100">
+                                        <div class="flex items-center mb-6">
+                                            <div class="w-12 h-12 bg-white text-[#ff6b00] rounded-2xl flex items-center justify-center font-black shadow-sm mr-4 border border-gray-100">
                                                 {{ substr($review->user->name, 0, 1) }}
                                             </div>
-
                                             <div>
-
-                                                <h4 class="font-bold text-gray-900">
-                                                    {{ $review->user->name }}
-                                                </h4>
-
-                                                <div class="flex text-orange-400 text-xs">
-
-                                                    @for($i = 0; $i < $review->rating; $i++)
-                                                        ★
-                                                    @endfor
-
-                                                </div>
-
+                                                <h4 class="font-black text-gray-900 text-sm uppercase">{{ $review->user->name }}</h4>
+                                                <div class="flex text-[#ff6b00] mt-1 italic text-xs">★★★★★</div>
                                             </div>
-
                                         </div>
-
-                                        <p class="text-gray-600 italic">
-                                            "{{ $review->comment }}"
-                                        </p>
-
-                                        <p class="text-[10px] text-gray-400 mt-4 uppercase font-bold">
-                                            {{ $review->created_at->diffForHumans() }}
-                                        </p>
-
+                                        <p class="text-gray-700 font-medium leading-relaxed italic">"{{ $review->comment }}"</p>
+                                        <p class="text-[9px] text-gray-400 mt-6 uppercase font-black tracking-widest">{{ $review->created_at->diffForHumans() }}</p>
                                     </div>
-
                                 @empty
-
-                                    <p class="text-gray-500 italic">
-                                        Este curso aún no tiene reseñas. ¡Sé el primero en calificarlo!
-                                    </p>
-
+                                    <div class="col-span-full py-16 text-center bg-gray-50 rounded-[3rem] border-2 border-dashed border-gray-100">
+                                        <p class="text-gray-400 font-bold italic">Aún no hay reseñas. ¡Sé el primero!</p>
+                                    </div>
                                 @endforelse
-
                             </div>
-
                         </div>
-
                     </div>
-
                 </div>
 
-                <!-- Columna Derecha -->
-                <div class="border p-8 rounded-3xl shadow-2xl h-fit bg-white sticky top-10">
+                <!-- COLUMNA DERECHA (SIDEBAR DE COMPRA) -->
+                <div class="lg:col-span-1">
+                    <div class="sticky top-24 space-y-6 animate__animated animate__fadeInRight">
+                        
+                        <!-- Card de Precio -->
+                        <div class="bg-white p-10 rounded-[3.5rem] shadow-[0_20px_60px_rgba(0,0,0,0.1)] border border-gray-50 text-center">
+                            <p class="text-[10px] font-black text-gray-300 uppercase tracking-widest mb-2">Precio Regular</p>
+                            <p class="text-2xl text-gray-300 line-through font-bold mb-4">${{ number_format($course->price, 0) }}</p>
+                            
+                            <p class="text-[11px] font-black text-[#ff6b00] uppercase tracking-widest mb-2">Tu Inversión (Socio UNAB)</p>
+                            <div class="text-6xl font-black text-gray-900 tracking-tighter mb-8">
+                                <span class="text-2xl font-black text-[#ff6b00]">$</span>{{ number_format($precioFinal, 0) }}
+                            </div>
 
-                    <p class="text-gray-500 font-bold uppercase text-xs mb-1">
-                        Precio Público
-                    </p>
+                            @if($ahorro > 0)
+                                <div class="bg-orange-50 text-orange-700 p-4 rounded-2xl text-xs font-black uppercase mb-8 border border-orange-100">
+                                    🎁 Ahorras ${{ number_format($ahorro, 0) }} por ser {{ ucfirst(Auth::user()->type) }}
+                                </div>
+                            @endif
 
-                    <div class="text-2xl text-gray-400 line-through mb-2">
-                        ${{ number_format($course->price, 0) }}
+                            @if($isInscribed)
+                                <div class="w-full bg-green-50 text-green-700 font-black py-5 rounded-3xl text-center border border-green-100 text-[10px] uppercase tracking-widest mb-4">
+                                    ✅ Inscripción Confirmada
+                                </div>
+                                <a href="#contenido" class="block text-[#ff6b00] font-black text-xs uppercase tracking-widest hover:underline">Ir a mis lecciones ↓</a>
+                            @else
+                                <form action="{{ route('courses.purchase', $course->id) }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="w-full bg-[#ff6b00] text-white font-black py-5 rounded-3xl transition-all duration-300 hover:scale-105 hover:bg-orange-600 shadow-2xl shadow-orange-200 uppercase text-xs tracking-widest">
+                                        Inscribirme ahora
+                                    </button>
+                                </form>
+                            @endif
+
+                            <!-- Beneficios en Sidebar -->
+                            <div class="mt-10 pt-10 border-t border-gray-50 space-y-5">
+                                <div class="flex items-center text-left">
+                                    <div class="w-8 h-8 rounded-full bg-green-50 flex items-center justify-center text-green-600 mr-4">✓</div>
+                                    <span class="text-xs font-bold text-gray-500">Acceso de por vida</span>
+                                </div>
+                                <div class="flex items-center text-left">
+                                    <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 mr-4">🎓</div>
+                                    <span class="text-xs font-bold text-gray-500">Certificado Oficial UNAB</span>
+                                </div>
+                                <div class="flex items-center text-left">
+                                    <div class="w-8 h-8 rounded-full bg-purple-50 flex items-center justify-center text-purple-600 mr-4">📱</div>
+                                    <span class="text-xs font-bold text-gray-500">Multidispositivo</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card de Ayuda -->
+                        <div class="bg-gray-900 p-8 rounded-[3rem] shadow-xl">
+                            <h4 class="text-white font-bold mb-2">¿Necesitas ayuda?</h4>
+                            <p class="text-white/40 text-[10px] font-bold uppercase tracking-widest mb-4">Soporte Académico</p>
+                            <button class="w-full py-3 bg-white/5 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-white/10 transition-all">Contactar Soporte</button>
+                        </div>
                     </div>
-
-                    @php
-                        $calc = new \App\Services\PurchaseService(
-                            $course->price,
-                            Auth::user()->type
-                        );
-
-                        $precioFinal = $calc->getFinalPrice();
-                        $ahorro = $course->price - $precioFinal;
-                    @endphp
-
-                    <p class="text-[#ff6b00] font-bold uppercase text-xs mb-1">
-                        Tu Precio (Socio UNAB)
-                    </p>
-
-                    <div class="text-5xl font-black mb-6 text-gray-900">
-                        ${{ number_format($precioFinal, 0) }}
-                    </div>
-
-                    @if($ahorro > 0)
-
-                        <div class="bg-orange-50 text-orange-700 p-4 rounded-2xl text-sm mb-6 border border-orange-100">
-                            🎉 ¡Ahorras
-                            <strong>${{ number_format($ahorro, 0) }}</strong>
-                            por ser
-                            <strong>{{ ucfirst(Auth::user()->type) }}</strong>!
-                        </div>
-
-                    @endif
-
-                    <!-- Beneficios -->
-                    <div class="space-y-3 mb-8">
-
-                        <div class="flex items-center gap-3 text-sm text-gray-700">
-                            <span>✅</span>
-                            <span>Acceso ilimitado al contenido</span>
-                        </div>
-
-                        <div class="flex items-center gap-3 text-sm text-gray-700">
-                            <span>🎓</span>
-                            <span>Certificado de finalización</span>
-                        </div>
-
-                        <div class="flex items-center gap-3 text-sm text-gray-700">
-                            <span>📱</span>
-                            <span>Acceso desde cualquier dispositivo</span>
-                        </div>
-
-                    </div>
-
-                    <!-- Estado -->
-                    @if($isInscribed)
-
-                        <div class="w-full bg-green-100 text-green-700 font-bold py-4 rounded-2xl text-center border border-green-200">
-                            ✅ Ya eres parte de este curso
-                        </div>
-
-                        <a href="#contenido"
-                           class="block text-center mt-4 text-[#ff6b00] font-bold hover:underline">
-                            Ver mis lecciones
-                        </a>
-
-                    @else
-
-                        <!-- Compra -->
-                        <form action="{{ route('courses.purchase', $course->id) }}" method="POST">
-                            @csrf
-
-<button type="submit" 
-   class="w-full bg-[#ff6b00] text-white font-black py-4 rounded-2xl transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-orange-300 transform">
-    Inscribirme con Saldo UNAB
-</button>
-
-                        </form>
-
-                    @endif
-
                 </div>
 
             </div>

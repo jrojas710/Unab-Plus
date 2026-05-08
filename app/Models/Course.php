@@ -16,4 +16,11 @@ public function reviews() {
     public function professor() {
         return $this->belongsTo(User::class, 'professor_id');
     }
+
+
+public function category()
+{
+    return $this->belongsTo(Category::class);
 }
+}
+

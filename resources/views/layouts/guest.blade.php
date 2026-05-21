@@ -18,7 +18,7 @@
     </style>
 </head>
 <body class="font-sans antialiased text-gray-900">
-    <div class="min-h-screen grid grid-cols-1 lg:grid-cols-2">
+    <div class="min-h-screen grid grid-cols-1 lg:grid-cols-2">  
         
         <!-- LADO IZQUIERDO: Branding y Profundidad -->
         <div class="hidden lg:flex flex-col justify-between p-12 bg-mesh relative overflow-hidden">
@@ -34,7 +34,7 @@
                     El futuro de tu <br> <span class="text-[#ff6b00]">carrera</span> comienza aquí.
                 </h2>
                 <p class="mt-6 text-gray-400 text-lg max-w-md font-light leading-relaxed">
-                    Accede a la red de micro-certificaciones más exclusiva de la región. Aprende de los expertos, potencia tu perfil.
+                    Accede a la red de micro-certificaciones más exclusiva de la universidad UNAB. Aprende de los expertos, de los mejores profesores y potencia tu perfil.
                 </p>
             </div>
 

@@ -14,59 +14,164 @@
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
+
+<style>
+<style>
+    /* 1. Generador de Estrellas Masivo */
+    #stars-tiny, #stars-small, #stars-medium, #stars-large {
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    }
+
+    /* Capa 1: Polvo estelar fijo */
+    #stars-tiny {
+        width: 1px; height: 1px;
+        box-shadow: 10px 10px #fff, 50px 150px #fff, 120px 280px #fff, 200px 400px #fff, 250px 30px #fff, 50px 500px #fff, 180px 600px #fff, 20px 700px #fff, 150px 800px #fff, 240px 100px #fff, 100px 350px rgba(255,107,0,0.3);
+        opacity: 0.3;
+    }
+
+    /* Capa 2: Estrellas pequeñas con Parallax lento */
+    #stars-small {
+        width: 1.5px; height: 1.5px;
+        box-shadow: 80px 200px #fff, 150px 400px #ff6b00, 220px 600px #fff, 40px 800px #fff, 260px 150px #fff, 120px 700px #fff;
+        animation: floatStars 60s linear infinite;
+    }
+
+    /* Capa 3: Estrellas medianas titilantes */
+    #stars-medium {
+        width: 2px; height: 2px;
+        box-shadow: 30px 100px #fff, 250px 300px #fff, 100px 550px #ff6b00, 200px 750px #fff;
+        animation: twinkleStars 4s ease-in-out infinite;
+    }
+
+    /* Capa 4: Estrellas grandes (Puntos de Constelación) */
+    #stars-large {
+        width: 3px; height: 3px;
+        box-shadow: 180px 120px #fff, 60px 450px #ff6b00, 230px 650px #fff;
+        filter: blur(1px);
+        animation: twinkleStars 6s ease-in-out infinite reverse;
+    }
+
+    /* 2. Nebulosas (Gases espaciales) */
+    .nebula-orange {
+        position: absolute; top: -10%; left: -20%; width: 140%; height: 50%;
+        background: radial-gradient(circle, rgba(255,107,0,0.06) 0%, transparent 70%);
+        filter: blur(60px);
+        animation: pulseNebula 15s ease-in-out infinite;
+    }
+    .nebula-blue {
+        position: absolute; bottom: 0; right: -20%; width: 120%; height: 40%;
+        background: radial-gradient(circle, rgba(0,81,255,0.04) 0%, transparent 70%);
+        filter: blur(60px);
+    }
+
+    /* 3. Animaciones */
+    @keyframes floatStars {
+        from { transform: translateY(0); }
+        to { transform: translateY(-1000px); }
+    }
+
+    @keyframes twinkleStars {
+        0%, 100% { opacity: 0.2; transform: scale(0.8); }
+        50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    @keyframes pulseNebula {
+        0%, 100% { opacity: 0.5; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Efecto Glow en el Sidebar */
+    .constellation-glow {
+        position: absolute; inset: 0;
+        background: linear-gradient(to bottom, transparent, rgba(255,107,0,0.02), transparent);
+    }
+
+    /* Refinamiento de fuentes y espaciado */
+    aside nav a {
+        backdrop-filter: blur(10px);
+    }
+</style>
+</style>
 <body class="font-sans antialiased bg-[#0f1115] text-gray-100 overflow-x-hidden">
     <div class="min-h-screen flex flex-col md:flex-row">
         
-        <!-- SIDEBAR IZQUIERDA (Branding UNAB) -->
-        <aside class="w-full md:w-72 bg-[#0f1115] flex flex-col justify-between p-8 border-r border-white/5 relative z-20">
-            <div>
-                <div class="mb-12 px-2 animate__animated animate__fadeIn">
-                    <a href="{{ route('dashboard') }}" class="text-3xl font-black tracking-tighter text-white">
-                        <span class="text-[#ff6b00]">U</span>NAB<span class="text-[#ff6b00]">Plus</span>
-                    </a>
+<!-- SIDEBAR CONSTELACIÓN PROFUNDA -->
+<aside class="w-full md:w-72 bg-[#030405] flex flex-col justify-between p-8 border-r border-white/5 relative z-20 overflow-hidden">
+    
+    <!-- UNIVERSO DINÁMICO -->
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="nebula-orange"></div>
+        <div class="nebula-blue"></div>
+        
+        <!-- Capas de Estrellas (Cientos de puntos de luz) -->
+        <div id="stars-tiny"></div>
+        <div id="stars-small"></div>
+        <div id="stars-medium"></div>
+        <div id="stars-large"></div>
+        
+        <!-- Efecto de Brillo de Constelación -->
+        <div class="constellation-glow"></div>
+    </div>
+
+    <!-- CONTENIDO SUPERIOR -->
+    <div class="relative z-10">
+        <div class="mb-12 px-2 animate__animated animate__fadeIn">
+            <a href="{{ route('dashboard') }}" class="text-3xl font-black tracking-tighter text-white flex items-center group">
+                <div class="relative mr-3 transition-transform duration-500 group-hover:rotate-[360deg]">
+                    <span class="bg-[#ff6b00] w-10 h-10 flex items-center justify-center rounded-xl shadow-[0_0_30px_rgba(255,107,0,0.4)]">U</span>
+                    <div class="absolute inset-0 bg-[#ff6b00] rounded-xl blur-xl opacity-30"></div>
                 </div>
+                <span class="group-hover:text-[#ff6b00] transition-colors">UNAB</span><span class="text-[#ff6b00]">Plus</span>
+            </a>
+        </div>
 
-                <nav class="space-y-3">
-                    <a href="{{ route('dashboard') }}" class="flex items-center px-4 py-4 rounded-2xl transition-all duration-300 {{ request()->routeIs('dashboard') ? 'bg-[#ff6b00] text-white shadow-lg shadow-[#ff6b00]/20' : 'text-white/40 hover:text-white hover:bg-white/5' }}">
-                        <svg class="w-5 h-5 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-                        <span class="font-bold text-[10px] uppercase tracking-widest">Inicio</span>
-                    </a>
+        <nav class="space-y-4">
+            @php
+                $links = [
+                    ['route' => 'dashboard', 'label' => 'Inicio', 'icon' => 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6'],
+                    ['route' => 'courses.index', 'label' => 'Marketplace', 'icon' => 'M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z'],
+                    ['route' => 'courses.my_courses', 'label' => 'Mis Estudios', 'icon' => 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13']
+                ];
+            @endphp
 
-                    <a href="{{ route('courses.index') }}" class="flex items-center px-4 py-4 rounded-2xl transition-all duration-300 {{ request()->routeIs('courses.index') ? 'bg-[#ff6b00] text-white shadow-lg shadow-[#ff6b00]/20' : 'text-white/40 hover:text-white hover:bg-white/5' }}">
-                        <svg class="w-5 h-5 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
-                        <span class="font-bold text-[10px] uppercase tracking-widest">Marketplace</span>
-                    </a>
-
-                    <a href="{{ route('courses.my_courses') }}" class="flex items-center px-4 py-4 rounded-2xl transition-all duration-300 {{ request()->routeIs('courses.my_courses') ? 'bg-[#ff6b00] text-white shadow-lg shadow-[#ff6b00]/20' : 'text-white/40 hover:text-white hover:bg-white/5' }}">
-                        <svg class="w-5 h-5 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-                        <span class="font-bold text-[10px] uppercase tracking-widest">Mis Estudios</span>
-                    </a>
-
-                    @if(Auth::user()->role == 'professor')
-                        <a href="{{ route('courses.create') }}" class="flex items-center px-4 py-4 rounded-2xl transition-all duration-300 {{ request()->routeIs('courses.create') ? 'bg-[#ff6b00] text-white shadow-lg shadow-[#ff6b00]/20' : 'text-[#ff6b00] hover:bg-orange-500/10' }}">
-                            <svg class="w-5 h-5 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-                            <span class="font-bold text-[10px] uppercase tracking-widest">Publicar Curso</span>
-                        </a>
-                    @endif
-                </nav>
-            </div>
-
-            <!-- Footer Sidebar con Wallet -->
-            <div class="mt-auto pt-8 border-t border-white/5">
-                <div class="bg-white/5 rounded-3xl p-5 mb-6">
-                    <p class="text-[10px] font-black text-[#ff6b00] uppercase tracking-widest mb-1">Mi Billetera</p>
-                    <p class="text-2xl font-black text-white">${{ number_format(Auth::user()->wallet->balance ?? 0, 0) }}</p>
-                </div>
+            @foreach($links as $link)
+            <a href="{{ route($link['route']) }}" 
+               class="group flex items-center px-5 py-4 rounded-[1.8rem] transition-all duration-500 relative overflow-hidden {{ request()->routeIs($link['route']) ? 'bg-white/10 backdrop-blur-2xl border border-white/20 shadow-[0_0_40px_rgba(0,0,0,0.5)]' : 'text-white/40 hover:text-white hover:bg-white/5' }}">
                 
-                <div class="flex items-center justify-between px-2">
-                    <a href="{{ route('profile.edit') }}" class="text-[10px] font-bold text-white/30 hover:text-white uppercase tracking-widest transition-colors">Perfil</a>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button class="text-[10px] font-bold text-red-500/50 hover:text-red-500 uppercase tracking-widest transition-colors">Salir</button>
-                    </form>
-                </div>
+                @if(request()->routeIs($link['route']))
+                    <div class="absolute inset-0 bg-gradient-to-r from-[#ff6b00]/30 to-transparent"></div>
+                @endif
+
+                <svg class="w-5 h-5 mr-4 relative z-10 transition-all group-hover:scale-125 {{ request()->routeIs($link['route']) ? 'text-[#ff6b00] drop-shadow-[0_0_8px_#ff6b00]' : 'opacity-30' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $link['icon'] }}"></path>
+                </svg>
+                <span class="font-bold text-[10px] uppercase tracking-[0.3em] relative z-10">{{ $link['label'] }}</span>
+            </a>
+            @endforeach
+        </nav>
+    </div>
+
+    <!-- WALLET CARD (Nave Espacial) -->
+    <div class="relative z-10 mt-auto pt-8">
+        <div class="bg-gradient-to-br from-white/[0.07] to-transparent backdrop-blur-2xl border border-white/10 rounded-[2.5rem] p-7 shadow-2xl group hover:border-[#ff6b00]/30 transition-all duration-700">
+            <div class="flex justify-between items-start mb-4">
+                <p class="text-[9px] font-black text-gray-500 uppercase tracking-[0.4em]">Créditos Activos</p>
+                <div class="w-2 h-2 bg-[#ff6b00] rounded-full animate-ping"></div>
             </div>
-        </aside>
+            <p class="text-3xl font-black text-white tracking-tighter">
+                <span class="text-[#ff6b00] mr-1">$</span>{{ number_format(Auth::user()->wallet->balance ?? 0, 0) }}
+            </p>
+        </div>
+        
+        <div class="flex items-center justify-between mt-8 px-4">
+            <a href="{{ route('profile.edit') }}" class="text-[9px] font-black text-white/20 hover:text-[#ff6b00] transition-colors uppercase tracking-[0.3em]">Ajustes</a>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button class="text-[9px] font-black text-red-500/40 hover:text-red-500 transition-colors uppercase tracking-[0.3em]">Salir</button>
+            </form>
+        </div>
+    </div>
+</aside>
 
         <!-- ÁREA DE CONTENIDO (Fondo blanco redondeado) -->
         <main class="flex-1 bg-[#f8f9fa] md:rounded-l-[4rem] shadow-[-30px_0_60px_rgba(0,0,0,0.4)] overflow-y-auto relative">

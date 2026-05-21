@@ -209,13 +209,14 @@ class CourseController extends Controller {
      * Función Demo: Alternar entre rol Profesor/Estudiante.
      */
     public function toggleRole()
-    {
-        $user = User::find(Auth::id());
-        $user->role = ($user->role == 'professor') ? 'student' : 'professor';
-        $user->save();
-        
-        return back()->with('success', 'Rol actualizado a: ' . strtoupper($user->role));
-    }
+{
+    $user = User::find(Auth::id());
+    // Aseguramos que el rol sea 'professor' o 'student' en minúsculas
+    $user->role = ($user->role == 'professor') ? 'student' : 'professor';
+    $user->save();
+    
+    return back()->with('success', 'Modo ' . strtoupper($user->role) . ' activado.');
+}
 
     /**
      * Guarda la reseña del curso (Validado).

@@ -15,7 +15,7 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
-// 2. Dashboard Principal (CORREGIDO: Ahora pasa por el Controlador para cargar los Blogs)
+// 2. Dashboard Principal
 Route::get('/dashboard', [CourseController::class, 'dashboard'])
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
@@ -35,7 +35,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/course/{id}/purchase', [CourseController::class, 'purchase'])->name('courses.purchase');
     Route::get('/my-courses', [CourseController::class, 'myCourses'])->name('courses.my_courses');
 
-    // --- Progreso y Certificación (Funcionalidad Wow) ---
+    // --- Progreso y Certificación---
     Route::post('/course/{id}/complete', [CourseController::class, 'completeLesson'])->name('courses.complete');
     Route::get('/course/{id}/certificate', [CourseController::class, 'viewCertificate'])->name('courses.certificate');
 

@@ -31,7 +31,7 @@ class DatabaseSeeder extends Seeder
         Wallet::query()->delete();
         Post::query()->delete();
         
-        // Borramos todos los usuarios menos el tuyo (opcional, cámbialo por tu correo real)
+        // Borramos todos los usuarios
         User::where('email', '!=', 'juan@unab.edu.co')->delete(); 
 
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');

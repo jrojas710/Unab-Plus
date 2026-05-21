@@ -148,6 +148,40 @@
                 <span class="font-bold text-[10px] uppercase tracking-[0.3em] relative z-10">{{ $link['label'] }}</span>
             </a>
             @endforeach
+
+            @if(Auth::user()->role == 'professor' || Auth::user()->role == 'admin')
+    <a href="{{ route('courses.create') }}" 
+       class="group flex items-center px-5 py-4 rounded-[1.8rem] transition-all duration-500 relative overflow-hidden {{ request()->routeIs('courses.create') ? 'bg-white/10 backdrop-blur-2xl border border-[#ff6b00]/40 shadow-[0_0_30px_rgba(255,107,0,0.2)]' : 'text-white/40 hover:text-white hover:bg-white/5 border border-transparent' }}">
+        
+        <!-- Efecto de Luz de Fondo (Solo si está activo) -->
+        @if(request()->routeIs('courses.create'))
+            <div class="absolute inset-0 bg-gradient-to-r from-[#ff6b00]/20 to-transparent"></div>
+            <div class="absolute left-0 top-1/4 bottom-1/4 w-1 bg-[#ff6b00] rounded-full shadow-[0_0_15px_#ff6b00]"></div>
+        @endif
+
+        <!-- Icono con Brillo Naranja -->
+        <div class="relative mr-4 z-10">
+            <svg class="w-5 h-5 transition-all duration-500 group-hover:scale-125 {{ request()->routeIs('courses.create') ? 'text-[#ff6b00] drop-shadow-[0_0_8px_#ff6b00]' : 'text-[#ff6b00]/50 group-hover:text-[#ff6b00]' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4"></path>
+            </svg>
+        </div>
+
+        <!-- Texto Principal -->
+        <span class="font-bold text-[9px] uppercase tracking-[0.3em] relative z-10 transition-colors group-hover:text-white">
+            Publicar Curso
+        </span>
+        
+        <!-- Badge PRO Desplazado a la derecha -->
+        <div class="ml-auto relative z-10">
+            <span class="text-[7px] font-black bg-[#ff6b00] text-white px-2 py-0.5 rounded-lg shadow-[0_0_10px_rgba(255,107,0,0.5)] uppercase tracking-tighter">
+                PRO
+            </span>
+        </div>
+
+        <!-- Partículas de brillo internas (Solo visibles al pasar el mouse) -->
+        <div class="absolute top-0 right-0 w-12 h-12 bg-[#ff6b00]/10 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+    </a>
+@endif
         </nav>
     </div>
 
